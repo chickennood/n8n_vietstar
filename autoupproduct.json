@@ -1,0 +1,1591 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1104,
+        864
+      ],
+      "id": "c0059132-9ee4-4751-ac2b-6272cf6c35dc",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Bạn là một chuyên gia viết nội dung cho website thương mại điện tử. Hãy viết một bài mô tả sản phẩm dài, chi tiết và hấp dẫn dành cho sản phẩm có tên \"{{ $json['Name '] }}\".\n\nYêu cầu:\n\nKhông sử dụng dấu * hoặc dấu # trong toàn bộ nội dung.\n\nViết văn phong tự nhiên, lôi cuốn, dễ hiểu, có cảm xúc và thuyết phục người đọc mua hàng.\n\nNội dung dùng được ngay cho mô tả sản phẩm trên website TMĐT.\n\nBao gồm đầy đủ các phần sau và viết theo đúng thứ tự:\n\nGiới thiệu và định vị sản phẩm: Giới thiệu ấn tượng, khơi gợi nhu cầu và xác định nhóm khách hàng phù hợp.\n\nCông dụng và hiệu quả: Mô tả các lợi ích chính mà người dùng sẽ nhận được khi sử dụng sản phẩm.\n\nThiết kế và chất liệu: Trình bày các điểm nổi bật về kiểu dáng, màu sắc, vật liệu, độ bền.\n\nLợi ích và lý do nên sở hữu: Nhấn mạnh lý do nên chọn sản phẩm này thay vì sản phẩm khác.\n\nHướng dẫn sử dụng và bảo quản: Hướng dẫn đơn giản, dễ áp dụng.\n\nLời kêu gọi hành động cuối cùng: Viết hấp dẫn, khuyến khích khách hàng đặt mua ngay.\n\nSản phẩm cần được mô tả như một lựa chọn cao cấp, chất lượng, đáng tin cậy và phong cách.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        304,
+        528
+      ],
+      "id": "b6c1dc7c-d60e-485c-8a9f-dce10a9a97fd",
+      "name": "AI mổ tả dài1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Bạn là chuyên gia phân tích sản phẩm. Dựa vào tên sản phẩm {{ $json['Name '] }}và những thông tin phổ biến liên quan, hãy cung cấp phần giới thiệu ngắn gọn theo các mục sau:\n\nTên đầy đủ của sản phẩm:\n\nThương hiệu:\n\nLoại sản phẩm:\n\nCông ty sản xuất hoặc chịu trách nhiệm:\n\nĐối tượng sử dụng:\n\nXuất xứ hoặc nơi sản xuất:\n\nChỉ trả lời trực tiếp, ngắn gọn, không giải thích thêm.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        304,
+        848
+      ],
+      "id": "f6c58e84-c7f1-466e-b848-0de2a50feee5",
+      "name": "AI mô tả ngắn1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 5,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        1200,
+        784
+      ],
+      "id": "0114225d-caa3-462d-88df-0746290d17d9",
+      "name": "Merge3",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "84af6bd3-dac9-43b6-951f-3805f042ab7e",
+              "name": "Name ",
+              "value": "={{ $('Merge3').item.json['Name '] }}",
+              "type": "string"
+            },
+            {
+              "id": "6cde2492-d97f-4769-906f-9bf22b68a3e3",
+              "name": "Summary",
+              "value": "={{ $('Merge3').item.json.Summary }}",
+              "type": "string"
+            },
+            {
+              "id": "16086d29-d292-444a-b43d-fb881cc2ea34",
+              "name": "Description ",
+              "value": "={{ $('Merge3').item.json.Description }}",
+              "type": "string"
+            },
+            {
+              "id": "e4ef5c0b-20d5-4b1e-805a-a90ec5f0a6ab",
+              "name": "id_category",
+              "value": "={{ $('Merge3').item.json.id_category }}",
+              "type": "number"
+            },
+            {
+              "id": "ea9e994a-b0be-4eef-9d97-cd5e06461678",
+              "name": "image",
+              "value": "={{ $('Merge3').item.json.image }}",
+              "type": "string"
+            },
+            {
+              "id": "630d20af-c14b-42ff-8535-18ba640a9ccb",
+              "name": "row_number",
+              "value": "={{ $('Merge3').item.json.row_number }}",
+              "type": "number"
+            },
+            {
+              "id": "44ce2ec0-f2ce-4602-bbfd-280974d6a86f",
+              "name": "Available Stock ",
+              "value": "={{ $('Merge3').item.json['Available Stock '] }}",
+              "type": "number"
+            },
+            {
+              "id": "34cd858b-e8a8-4415-97f1-d94646b71c76",
+              "name": "SKU",
+              "value": "={{ $('Merge3').item.json.SKU }}",
+              "type": "string"
+            },
+            {
+              "id": "027a6c9d-8cd9-4f2f-8fa7-98c3a61f4609",
+              "name": "Type",
+              "value": "={{ $('Merge3').item.json.Type }}",
+              "type": "string"
+            },
+            {
+              "id": "5c88b666-6f7a-4b9c-9875-c88f3d7a6a58",
+              "name": "Attribute Value ",
+              "value": "={{ $('Merge3').item.json['Attribute value '] }}",
+              "type": "string"
+            },
+            {
+              "id": "cea41515-2027-4a13-ae33-84e6719bf8df",
+              "name": "Price ",
+              "value": "={{ $('Merge3').item.json['Price '] }}",
+              "type": "number"
+            },
+            {
+              "id": "4c9a23d3-9686-4558-b4cb-094d11b20264",
+              "name": "title",
+              "value": "={{ $('Merge3').item.json.title }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2048,
+        848
+      ],
+      "id": "bb014067-a820-4e10-b51c-ac71af9959df",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2000e871-626b-413b-82c4-22a36cbaa757",
+              "name": "image",
+              "value": "={{ $json.guid.rendered }}",
+              "type": "string"
+            },
+            {
+              "id": "453c7872-8bdf-43d6-9738-b12fce0a8418",
+              "name": "title",
+              "value": "={{ $json.title.rendered }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        1168
+      ],
+      "id": "0e2ad6e0-159a-45b0-8542-4f97508943a9",
+      "name": "Edit Fields13"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bfe20e14-a651-46fd-ac4e-44a45fc6e9f8",
+              "leftValue": "={{ $json['Status '] }}",
+              "rightValue": "publish",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -640,
+        864
+      ],
+      "id": "1add837e-4a9b-40c4-ac85-6bbedbd3c428",
+      "name": "lọc sản phẩm đã đăng1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "224cb64e-6a5e-4634-b476-58e15eb6b9c5",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "db331994-ff1c-4d7d-919e-60c6d73429f6",
+              "name": "id_category",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        1472
+      ],
+      "id": "12ecadbb-2e15-4d45-98eb-bd7d672007f4",
+      "name": "Edit Fields19",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "=https://vietstars.online/wp-json/wc/v3/products/categories?search={{ $json['Category Name'] }}&per_page=1",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wooCommerceApi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        384,
+        1472
+      ],
+      "id": "37a88932-a74a-4131-8492-de5db63cfefd",
+      "name": "kiểm tra id của danh mục1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ef8f6f4-c324-499c-a85f-e794b8c08790",
+              "name": "Description",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        528
+      ],
+      "id": "ff783f3f-0650-421d-982f-1ac1f209e776",
+      "name": "Edit Fields20",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1ef8f6f4-c324-499c-a85f-e794b8c08790",
+              "name": "Summary",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        848
+      ],
+      "id": "018f5d2b-22c5-4250-8455-ceef9e67befe",
+      "name": "Edit Fields22",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "452a30a2-e944-437c-8084-fe9a3b45334d",
+              "name": "row_number",
+              "value": "={{ $json.row_number }}",
+              "type": "number"
+            },
+            {
+              "id": "9d103e48-c048-41a5-9f45-e78ec52efaa6",
+              "name": "Name ",
+              "value": "={{ $json['Name '] }}",
+              "type": "string"
+            },
+            {
+              "id": "c90d56e7-ffec-40bc-bfff-322c30099140",
+              "name": "SKU",
+              "value": "={{ $json.SKU }}",
+              "type": "string"
+            },
+            {
+              "id": "d62b60d3-b9e3-44a5-9b50-1ea18fe6bcf9",
+              "name": "Category Name",
+              "value": "={{ $json['Category Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "494accaa-fcfc-4d6c-afdf-2d500a0fc06b",
+              "name": "Type",
+              "value": "={{ $json.Type }}",
+              "type": "string"
+            },
+            {
+              "id": "9c1ad1dd-017f-4ba3-9798-b35d755afc21",
+              "name": "Attribute value  ",
+              "value": "={{ $json['Attribute value  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "aecd5965-15f4-434c-a75d-eca4108aab5b",
+              "name": "Available Stock ",
+              "value": "={{ $json['Available Stock '] }}",
+              "type": "number"
+            },
+            {
+              "id": "4b12353c-d802-498c-8273-9dbff8ad0bc1",
+              "name": "Attribute name",
+              "value": "={{ $json['Attribute name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "07000712-e7bd-47d7-bed6-4d5eda5219bd",
+              "name": "Price ",
+              "value": "={{ $json['Price '] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -384,
+        864
+      ],
+      "id": "9b027192-aaad-47dd-b796-aa2f1d87ca27",
+      "name": "Edit Fields3",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1813b77c-0a83-42f6-9e23-ba00acbd61a8",
+              "name": "Name ",
+              "value": "={{ $json['Name '] }}",
+              "type": "string"
+            },
+            {
+              "id": "6b5e1536-6869-4714-8a3d-f9627045e8b4",
+              "name": "Description ",
+              "value": "={{ $json['Description '] }}",
+              "type": "string"
+            },
+            {
+              "id": "7da2922b-b978-402a-815e-6b5482b0c4ed",
+              "name": "Summary ",
+              "value": "={{ $json.Summary }}",
+              "type": "string"
+            },
+            {
+              "id": "f4f2f98c-31a2-4fd9-aa29-be8f39b102e5",
+              "name": "image",
+              "value": "={{ $json.image }}",
+              "type": "string"
+            },
+            {
+              "id": "fb8417c8-f808-412a-a34b-54013193e7f9",
+              "name": "Available Stock ",
+              "value": "={{ $json['Available Stock '] }}",
+              "type": "number"
+            },
+            {
+              "id": "f810bfc3-e6b4-4ec7-8e2c-e79447a4aa6b",
+              "name": "id_category",
+              "value": "={{ $json.id_category }}",
+              "type": "number"
+            },
+            {
+              "id": "becf4eb2-e330-4c9d-ac40-b12c58f7694c",
+              "name": "SKU",
+              "value": "={{ $json.SKU }}",
+              "type": "string"
+            },
+            {
+              "id": "8069643c-b4bc-4995-8de7-99e12d614183",
+              "name": "Type",
+              "value": "={{ $json.Type }}",
+              "type": "string"
+            },
+            {
+              "id": "5067259f-48e9-4f47-8110-efdb23c401e3",
+              "name": "Price ",
+              "value": "={{ $json['Price '] }}",
+              "type": "string"
+            },
+            {
+              "id": "71c35753-dc1e-477b-8e18-bfcee69a4075",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2512,
+        576
+      ],
+      "id": "4b4161d5-e70e-4cae-b3c6-505a1b6b8c9e",
+      "name": "Edit Fields23",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6ecb61a9-2bc4-4bf7-83fb-c5898b1a6fa1",
+              "name": "row_number",
+              "value": "={{ $json.row_number }}",
+              "type": "number"
+            },
+            {
+              "id": "c53a4d3f-32d3-41d7-a351-529429a9daa7",
+              "name": "Name ",
+              "value": "={{ $json['Name '] }}",
+              "type": "string"
+            },
+            {
+              "id": "58f1ba14-d7b5-4311-bf00-a30aa3e5e04c",
+              "name": "SKU",
+              "value": "={{ $json.SKU }}",
+              "type": "string"
+            },
+            {
+              "id": "91fcc701-1556-4bd5-bb37-6968292367d4",
+              "name": "Type",
+              "value": "={{ $json.Type }}",
+              "type": "string"
+            },
+            {
+              "id": "00ff14d2-c8af-4632-922c-53b900c0620b",
+              "name": "Attribute value ",
+              "value": "={{ $json['Attribute value  '] }}",
+              "type": "string"
+            },
+            {
+              "id": "030f2e0c-b9fb-4eb4-a1e3-964eecbe6208",
+              "name": "Available Stock ",
+              "value": "={{ $json['Available Stock '] }}",
+              "type": "number"
+            },
+            {
+              "id": "22e465f6-08f5-42a2-882e-cb9a78d9a339",
+              "name": "Attribute name",
+              "value": "={{ $json['Attribute name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "66efbdbc-bb96-4f03-b87d-c78a480c598f",
+              "name": "Price ",
+              "value": "={{ $json['Price '] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        240
+      ],
+      "id": "0ead9dbc-de2a-4af7-ba73-a5957e21cf30",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "url": "https://vietstars.online/wp-json/wc/v3/products/attributes",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wooCommerceApi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2336,
+        848
+      ],
+      "id": "191f2718-3497-46e2-a204-891cd0c88311",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d5a52f3-0c2d-492a-b0a8-0820cf9675fe",
+              "name": "id_attribute",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "e6320cc1-abdc-411b-ad23-33d2e9e2c49a",
+              "name": "name_attribute",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2560,
+        848
+      ],
+      "id": "e5d3d7f2-aed9-41cf-afbe-8da1aad6abe9",
+      "name": "Edit Fields9",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 3,
+        "options": {
+          "includeUnpaired": true
+        }
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3376,
+        832
+      ],
+      "id": "95f63084-98b9-47b7-891e-6b8ad64bb52d",
+      "name": "Merge4",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "=https://vietstars.online/wp-json/wc/v3/products/attributes/{{ $json.id_attribute }}/terms",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wooCommerceApi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2800,
+        1040
+      ],
+      "id": "d41b31ba-8ae4-4646-9b0e-bd923ca23625",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0636190d-1915-4f1b-9ad1-30a0249c91bb",
+              "name": "id_term",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "066dd67a-1531-4eb1-8588-ebfa95542f39",
+              "name": "name_term",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2960,
+        1040
+      ],
+      "id": "3d2c1435-cdd4-4a6b-a94e-70de41f647ea",
+      "name": "Edit Fields10"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0bcef3db-3bbb-403d-968d-0afbe231aba8",
+              "name": "id_parent",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "85379c66-8b74-4344-b3ca-690d31ed8c1e",
+              "name": "attributes[0].id",
+              "value": "={{ $json.attributes[0].id }}",
+              "type": "number"
+            },
+            {
+              "id": "4ba9aa80-1e36-4819-a930-21a36414ce32",
+              "name": "attributes[0].options",
+              "value": "={{ $json.attributes[0].options }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3856,
+        704
+      ],
+      "id": "4a9faaa5-6522-48ae-bdaa-3c6a2cabe625",
+      "name": "Edit Fields11"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://vietstars.online/wp-json/wc/v3/products/{{ $json.id_parent }}/variations",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wooCommerceApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "regular_price",
+              "value": "={{ $('Edit Fields23').item.json['Price '] }}"
+            },
+            {
+              "name": "manage_stock",
+              "value": "true"
+            },
+            {
+              "name": "stock_quantity",
+              "value": "={{ $('Edit Fields23').item.json['Available Stock '] }}"
+            },
+            {
+              "name": "attributes",
+              "value": "={{\n  [{\n    \"id\": $json.id_attribute,\n    \"option\": $json['Attribute value'].trim()\n  }]\n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4016,
+        704
+      ],
+      "id": "6f7e6e1e-7876-46f7-b970-7bd563213e05",
+      "name": "product_children1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemma-3-27b-it",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        224,
+        688
+      ],
+      "id": "29dbe952-73a7-44fe-9f42-b0d1faa85f5d",
+      "name": "Google Gemini Chat Model2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1YPELAVkFw1kM828wYhwfu0xfAyFE55dUTXjCaWgxCF8",
+          "mode": "list",
+          "cachedResultName": "manage product",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YPELAVkFw1kM828wYhwfu0xfAyFE55dUTXjCaWgxCF8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 341201400,
+          "mode": "list",
+          "cachedResultName": "việt hóa đoạn trên",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YPELAVkFw1kM828wYhwfu0xfAyFE55dUTXjCaWgxCF8/edit#gid=341201400"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -880,
+        864
+      ],
+      "id": "9516fadb-51d3-42f3-99cb-ec612996be58",
+      "name": "GET DATA GG SHEET1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5RCM1VxDwy1ercLI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        4272,
+        848
+      ],
+      "id": "31bbc3a1-989b-4426-add9-5bbbe55c4dfa",
+      "name": "Merge5"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "id_term"
+            },
+            {
+              "fieldToAggregate": "name_term"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        1040
+      ],
+      "id": "8c09c3a3-6e4d-408f-9ab2-10953236c78b",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://vietstars.online/wp-json/wc/v3/products",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wooCommerceApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json['Name '] }}"
+            },
+            {
+              "name": "type",
+              "value": "={{ $json.Type }}"
+            },
+            {
+              "name": "description",
+              "value": "={{ $json['Description '] }}"
+            },
+            {
+              "name": "short_description",
+              "value": "={{ $json['Summary '] }}"
+            },
+            {
+              "name": "categories",
+              "value": "={{ [{ \"id\": $json.id_category }] }}"
+            },
+            {
+              "name": "attributes",
+              "value": "={{\n  [{\n    \"id\": $json.id_attribute,\n    \"name\": $json['Attribute name'],\n    \"position\": 0,\n    \"visible\": true,\n    \"variation\": true,\n    \"options\": $json.name_term\n  }]\n}}"
+            },
+            {
+              "name": "images",
+              "value": "={{\n  [{\n    \"src\": $json.image,\n    \"name\": $json['Name '],\n    \"alt\": $json['Name ']\n  }]\n}}"
+            },
+            {
+              "name": "status",
+              "value": "publish"
+            },
+            {
+              "name": "sku",
+              "value": "={{ $json.SKU }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3680,
+        864
+      ],
+      "id": "0bc233bc-3a0c-490e-9520-6e85c04298dc",
+      "name": "parent_product1"
+    },
+    {
+      "parameters": {
+        "content": "# lấy dư liệu từ gg sheet\n## - Tên sản phẩm \n## - Gía sản phẩm\n## - loại sản phẩm\n## - số lượng hàng hóa\n## - SKU",
+        "height": 1080,
+        "width": 1020
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1200,
+        560
+      ],
+      "typeVersion": 1,
+      "id": "316fb8b2-45a7-44d3-abc5-2e63a05119a0",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "# Tạo dự liệu cần thiết bằng AI\n## -Truyền dữ liệu có sẵn\n## - Mô tả dài\n## - Mô tả ngắn gọn\n## -tìm kiếm hình ảnh\n## - tìm kiếm id sản phẩm",
+        "height": 1640,
+        "width": 1080,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "72e23d0c-7950-4755-a45d-6a2d34dd731c",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "# tìm kiếm thuộc tính\n",
+        "height": 1200,
+        "width": 1300,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2032,
+        448
+      ],
+      "typeVersion": 1,
+      "id": "74e7f158-7866-42c2-8cd4-29aa135607ea",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "# tạo sản phẩm\n",
+        "height": 1160,
+        "width": 640,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3616,
+        496
+      ],
+      "typeVersion": 1,
+      "id": "5b72c06b-4f15-4da1-acc2-8b16a4649ab3",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1YPELAVkFw1kM828wYhwfu0xfAyFE55dUTXjCaWgxCF8",
+          "mode": "list",
+          "cachedResultName": "manage product",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YPELAVkFw1kM828wYhwfu0xfAyFE55dUTXjCaWgxCF8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 341201400,
+          "mode": "list",
+          "cachedResultName": "việt hóa đoạn trên",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YPELAVkFw1kM828wYhwfu0xfAyFE55dUTXjCaWgxCF8/edit#gid=341201400"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name ": "={{ $json.name }}",
+            "Description": "={{ $json.description }}",
+            "Summary": "={{ $json.short_description }}",
+            "Status ": "={{ $json.status }}",
+            "Image URL": "={{ $json.images[0].src }}"
+          },
+          "matchingColumns": [
+            "Name "
+          ],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SKU",
+              "displayName": "SKU",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Image URL",
+              "displayName": "Image URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category Name",
+              "displayName": "Category Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Type",
+              "displayName": "Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Attribute name",
+              "displayName": "Attribute name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Attribute value  ",
+              "displayName": "Attribute value  ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "slug_image",
+              "displayName": "slug_image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Price ",
+              "displayName": "Price ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Available Stock ",
+              "displayName": "Available Stock ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status ",
+              "displayName": "Status ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        4560,
+        848
+      ],
+      "id": "2e9a5259-3727-4763-83c9-f03cc9497145",
+      "name": "Append or update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5RCM1VxDwy1ercLI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "nguyenmanhtri2811@gmail.com",
+        "subject": "Kiểm duyệt nội dung",
+        "message": "=Sản phẩm cần duyệt\nTên sản phẩm: {{ $json[\"Name \"] }}\nTóm tắt: {{ $json[\"Summary\"] }}\nMô tả: {{ $json[\"Description\"] }}\nGiá: {{ $json[\"Price \"] }}\n\nảnh: \"{{ $json[\"image\"] }}\" width=\"300\"",
+        "responseType": "customForm",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "content moderation",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": " confirm"
+                  },
+                  {
+                    "option": "not confirmed"
+                  }
+                ]
+              },
+              "multiselect": true,
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        832
+      ],
+      "id": "367f407f-f3c7-4f73-82af-d584224bdaea",
+      "name": "Send message and wait for response",
+      "webhookId": "f3e65952-8d87-4057-bf6e-1228613ce453",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "91e21d1f-4679-496d-a858-967e11032762",
+              "leftValue": "={{ $json.data['content moderation'][0] }}",
+              "rightValue": "confirm",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1648,
+        960
+      ],
+      "id": "60ca2542-6618-4ab3-b70b-592a5a4e19d2",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "content": "# kiểm duyệt nội dung sản phẩm",
+        "height": 992,
+        "width": 560
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1328,
+        640
+      ],
+      "typeVersion": 1,
+      "id": "086eef9a-74c5-4f43-b8bd-2a37933c15fc",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "url": "=https://vietstars.online/wp-json/wp/v2/media?search={{ $json.SKU }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        304,
+        1184
+      ],
+      "id": "ef853c30-11b4-4895-8e6a-45bf68925b7b",
+      "name": "HTTP Request4",
+      "alwaysOutputData": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "GET DATA GG SHEET1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI mổ tả dài1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields20",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI mô tả ngắn1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields22",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields23",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields13": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "lọc sản phẩm đã đăng1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields19": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "kiểm tra id của danh mục1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields19",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields20": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields22": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "AI mô tả ngắn1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI mổ tả dài1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "kiểm tra id của danh mục1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields23": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields9": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 2
+          },
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge4": {
+      "main": [
+        [
+          {
+            "node": "parent_product1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields10": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields11": {
+      "main": [
+        [
+          {
+            "node": "product_children1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "product_children1": {
+      "main": [
+        [
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI mô tả ngắn1",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "AI mổ tả dài1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET DATA GG SHEET1": {
+      "main": [
+        [
+          {
+            "node": "lọc sản phẩm đã đăng1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge5": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "parent_product1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields11",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GET DATA GG SHEET1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ee5f7e40-ddf0-42a3-96fa-60bb7178c741",
+  "meta": {
+    "instanceId": "9074ccd9cd69c6a4290bc7cb7c14ed1994f6326abd0522beb570e853fa9fee47"
+  },
+  "id": "JYdFfFCaF7Llnhw4",
+  "tags": []
+}

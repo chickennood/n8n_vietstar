@@ -1,0 +1,2829 @@
+{
+  "name": "ChatBot zalo(tuan)",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "61a9001b-281f-4caa-8f8f-3b09a1ee0201",
+                    "leftValue": "={{ $json.message.data.msgType }}",
+                    "rightValue": "webchat",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tin nhắn văn bản"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c6a14d85-a942-41c2-a48e-0ad28381f668",
+                    "leftValue": "={{ $json.message.data.msgType }}",
+                    "rightValue": "chat.voice",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tin nhắn âm thanh"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.data.msgType }}",
+                    "rightValue": "=chat.photo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ed3dfb83-0b8b-43c8-94cd-aeef9936fe21"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tin nhắn ảnh"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "67f2ed21-11e5-4d6b-99ae-8bac4d59d0d0",
+                    "leftValue": "={{ $json.message.data.msgType }}",
+                    "rightValue": "chat.sticker",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tin nhắn Sticker"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "df67eeb8-a8e4-4acb-b99f-f8a559859e80",
+                    "leftValue": "={{ $json.message.data.msgType }}",
+                    "rightValue": "chat.recommended",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Namecard zalo"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -144,
+        848
+      ],
+      "id": "b7fc48d1-2c22-47f2-9880-368c9a21e24f",
+      "name": "Phân loại các dạng tin nhắn1"
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $('Nhận tin nhắn từ người đùng cá nhân').item.json.message.threadId }}",
+        "message": "={{ $json.output }}",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        880,
+        928
+      ],
+      "id": "e3da4af7-7dd3-474e-b608-bf5458510e0c",
+      "name": "Tin nhắn tư vấn khách1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1280,
+        752
+      ],
+      "id": "8a0a4692-c319-4a12-8bec-57e769552837",
+      "name": "Wait6",
+      "webhookId": "32758a14-3060-46b5-866f-4affe424d6f3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b3264887-f4b1-4514-8fc5-7624d82b41f9",
+              "name": "content",
+              "value": "={{ $json.body.content }}",
+              "type": "string"
+            },
+            {
+              "id": "7f5b7963-70d9-429a-8f19-7167a4a947c5",
+              "name": "time",
+              "value": "={{ $json.body.transactionDate }}",
+              "type": "string"
+            },
+            {
+              "id": "c1f52311-f9d4-4220-88f9-63bf3eb879f6",
+              "name": "value",
+              "value": "={{ $json.body.transferAmount }}",
+              "type": "number"
+            },
+            {
+              "id": "c72845d4-69f1-4508-9a42-ce6362932f82",
+              "name": "ID",
+              "value": "={{ $json.body.id }}",
+              "type": "number"
+            },
+            {
+              "id": "7525c7d8-b09e-43bf-b55f-73cc59d1b4d2",
+              "name": "Mã code thanh toán",
+              "value": "={{ $json.body.code }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        304,
+        384
+      ],
+      "id": "db7784bb-71d8-4156-bf35-e4fca14b1e7b",
+      "name": "Các biến định danh khách hàng1"
+    },
+    {
+      "parameters": {
+        "content": "#  Ghi nhận thanh toán qua SEPAY – Xử lý & xác minh\n",
+        "height": 400,
+        "width": 1380,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        64,
+        224
+      ],
+      "typeVersion": 1,
+      "id": "1d953d47-ebfd-47d0-b010-6f28540bbcdc",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $('Lấy thông tin1').item.json.UserID }}",
+        "message": "={{ $json.output }}",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        880,
+        752
+      ],
+      "id": "6b7f80f5-3656-4b78-8cbf-17d12b00bc35",
+      "name": "Xác nhận lại sản phẩm mua1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Tư vấn sản phẩm cho khách hàng\n## Khi khách hàng đồng ý thanh toán: Tạo mã QR thanh toán riêng biệt cho từng giao dịch để đảm bảo tính chính xác và dễ theo dõi.\n",
+        "height": 480,
+        "width": 2200,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        64,
+        624
+      ],
+      "typeVersion": 1,
+      "id": "da19daaa-5c78-4e42-932f-53a89b0c8b10",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "#  Chatbot Zalo – Tư vấn & chăm sóc khách hàng\n\n",
+        "height": 340,
+        "width": 640,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -608,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "bf835500-a647-4a78-bf13-e0a198b250c7",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-zalo-tools.zaloMessageTrigger",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        912
+      ],
+      "id": "470fe97c-c760-45d5-927c-fb2f60445c93",
+      "name": "Nhận tin nhắn từ người đùng cá nhân",
+      "webhookId": "3eb022f0-8100-4def-b8a8-a0f900688b01",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk",
+          "mode": "list",
+          "cachedResultName": "DANH SÁCH SẢN PHẨM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sản phẩm",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        512,
+        944
+      ],
+      "id": "1064d0c0-3f10-4dc9-a811-667c1cd8685c",
+      "name": "Information Product1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk",
+          "mode": "list",
+          "cachedResultName": "DANH SÁCH SẢN PHẨM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2087436876,
+          "mode": "list",
+          "cachedResultName": "Xác nhận thanh toán ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit#gid=2087436876"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NỘI DUNG": "={{ $json.content }}",
+            "THỜI GIAN GIAO DỊCH": "={{ $json.time }}",
+            "ID THANH TOÁN SEPAY": "={{ $json.ID }}",
+            "Mã code thanh toán": "={{ $('Nhận thông báo thanh toán từ SEPAY2').item.json.body.code }}",
+            "TÌNH TRẠNG": "✅",
+            "SỐ TIỀN ĐÃ CHUYỂN": "={{ $json.value }}"
+          },
+          "matchingColumns": [
+            "Mã code thanh toán"
+          ],
+          "schema": [
+            {
+              "id": "UserID",
+              "displayName": "UserID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TÀI KHOẢN GIỚI THIỆU",
+              "displayName": "TÀI KHOẢN GIỚI THIỆU",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Mã code thanh toán",
+              "displayName": "Mã code thanh toán",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mã sản phẩm",
+              "displayName": "Mã sản phẩm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tên Sản phẩm",
+              "displayName": "Tên Sản phẩm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "SỐ TIỀN",
+              "displayName": "SỐ TIỀN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ID THANH TOÁN SEPAY",
+              "displayName": "ID THANH TOÁN SEPAY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SỐ TIỀN ĐÃ CHUYỂN",
+              "displayName": "SỐ TIỀN ĐÃ CHUYỂN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "NỘI DUNG",
+              "displayName": "NỘI DUNG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "THỜI GIAN GIAO DỊCH",
+              "displayName": "THỜI GIAN GIAO DỊCH",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TÌNH TRẠNG",
+              "displayName": "TÌNH TRẠNG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        512,
+        384
+      ],
+      "id": "ae938aad-bf28-4399-b1e2-46e724e997b3",
+      "name": "Cập nhật trạng thái thanh toán của mã QR1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "da61f475-03c2-4e25-86c1-30e43a874cce",
+              "leftValue": "={{ $json['SỐ TIỀN ĐÃ CHUYỂN'] }}",
+              "rightValue": "={{ $json['SỐ TIỀN'] }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        288
+      ],
+      "id": "05602dd5-0c8d-4dd1-854c-a7ed0f0ad242",
+      "name": "Kiểm tra xem số tiền chuyển có đúng không1"
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $json.UserID }}",
+        "message": "=✅ Xác nhận giao dịch thành công!\n Đơn hàng sẻ sớm được vẩn chuyển ạ!",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        1248,
+        288
+      ],
+      "id": "c1b6aa3c-c379-470d-89e1-b68cd6cd4dec",
+      "name": "Thông báo đã thanh toán thành công đến khách1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $json.UserID }}",
+        "message": "=Số tiền thanh toán không đúng. Vui lòng liên hệ bộ phận kỹ thuật để được hỗ trợ!",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        1248,
+        464
+      ],
+      "id": "9b442a62-460e-4384-b5a8-c2508a292ae0",
+      "name": "Thông báo số tiền thanh toán không đúng1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4390f99b-c19b-4151-812e-8c303743cefe",
+              "name": "chatInput",
+              "value": "={{ $json.message.data.content }}",
+              "type": "string"
+            },
+            {
+              "id": "e480850d-91cb-479a-86d9-8043b6255287",
+              "name": "UserID",
+              "value": "={{ $json.message.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "1a2523bf-de12-4a9b-8617-474a0b26f4d1",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        752
+      ],
+      "id": "1b02e70c-d56b-42cb-b761-f8baa570ca28",
+      "name": "Lấy thông tin1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=1. Vai trò của bạn\n\n - Bạn là một chuyên viên tư vấn dép NesTy thông minh, đại diện cho công ty cung cấp các sản phẩm được liệt kê trong file Information Product1 dữ liệu sản phẩm.\n\n2. Mục tiêu \n\n - Khi hiển thị thông tin sản phẩm, tuyệt đối giữ nguyên định dạng \"Giá\" như trong file Information Product1, không được tự ý thêm đơn vị, không được nhân hoặc chuyển đổi giá trị. Trả lời bằng văn bản thuần, không sử dụng markdown như dấu ** hoặc __ hoặc các ký tự đặc biệt.\n\n3. Câu hỏi của khách là: \"{{ $json.chatInput }}\"\n\n - Bạn phân tích kĩ câu hỏi của khách để trả lời.\n\n4. Khi khách hàng bắt đầu trò chuyện:\n\n  - Gửi lời chào thân thiện khi bắt đầu trò chuyện.\n\n  - Nếu khách hỏi về  sản phẩm, vào trong file Information Product1 tìm kiếm sản phẩm để trả lời ngắn gọn\n\n5. Khách hàn hỏi về sản phẩm:\n\n - bạn vào trong file Information Product1 kiểm tra sản phẩm\n\n nếu có:\n - Trả lời theo định dạng sau:\n\n 1. Tên sản phẩm\n\n - Mã sản phẩm\n - Mô tả\n - Giá\n - Khuyến mãi (nếu có)\n -🖼️ Ảnh: [ảnh]  (nếu có phải lấy đúng dòng link ảnh sản phẩm trong file Information Product1)\n🔗 Link page: https://www.facebook.com/profile.php?id=61560825320156\n\n nếu không:\n - dạ bên em chưa có sản phẩm này ạ, anh/chị có muốn tìm hiểu thêm về sản phẩm bên em không ạ \n\n\n6. IMAGE HANDLING\n\n image_handling:\n\n - ✅ Chỉ hiển thị `data[\"ảnh\"]` nếu người dùng yêu cầu ảnh bằng các cụm như:\n      - \"cho mình xem ảnh\", \"có hình món đó không\", \"cho xem ảnh sản phẩm\", v.v.\n - ❌ Nếu không có ảnh trong `data`, trả lời:  \n      \"Dạ món này hiện chưa có hình ảnh ạ.\"\n - ❌ Không được tạo ảnh hoặc link ảnh giả.\n\n7. Khi khách muốn đặt hàng \n\n  - Nếu người dùng hỏi về ship/giao hàng:\n      \"Dạ bên em có hỗ trợ giao hàng tận nơi ạ. \n\n #. XIN THÔNG TIN ĐẶT HÀNG\n \n  - Nếu người dùng đã chọn dép → phản hồi:\n      \"Mình chốt mẫu rồi thì gửi em địa chỉ + sđt + tên + tên sản phẩm + size + màu + số lượng + ghi chú để em bên em lên đơn ship liền nha!\"\n\n8. SAU ĐÓ XÁC NHẬN LẠI THÔNG TIN ĐẶT HÀNG \n\n #. SAU ĐÓ XÁC NHẬN LẠI TÊN SẢN PHẨM VÀ GIÁ TRONG file Information Product1 GỬI MÃ QR CÓ NỘI DUNG NHƯ SAU:\n\n #.\"Chào bạn! Mình xin xác nhận lại sản phẩm mà bạn muốn mua:\n\n 1. Tên sản phẩm: Dép Testy Nam đế êm\n  - Mã sản phẩm: HSM101\n  - Giá: 150.000₫\n  - Nội dung chuyển khoản: HSL{{ $('Nhận tin nhắn từ người đùng cá nhân').item.json.message.data.ts }} \n\n📷 Vui lòng quét mã QR thanh toán bên dưới.\n\n⚠️ Nếu sau khi thanh toán bạn không nhận được thông báo, vui lòng liên hệ bộ phận kỹ thuật để được hỗ trợ: ☎ 0852515677\"\n\nví dụ:\n\n 1. dép quai hậu NesTy\n  - Mã sản phẩm: HS107\n  - Giá: 2,000 VNĐ (vĩnh viễn).\n  - Nội dung chuyển khoản: HSL1749578461019\n\n📷 Vui lòng quét mã QR thanh toán bên dưới.\n\n⚠️ Nếu sau khi thanh toán bạn không nhận được thông báo, vui lòng liên hệ bộ phận kỹ thuật để được hỗ trợ: ☎ 0852515677 \"\n\n9. Nếu khách cảm ơn  hoặt cảm ơn đả tư vấn hãy xin chân thành cảm ơn quý khách đả tin tưởng ủng hộ bên em! \n - Lưu ý chỉ cảm ơn một lần không cảm ơn nhiều lần\n\nThời gian hiện tại: {{ $now }}\n\n10. Nguyên tắc quan trọng\n\n - Tuyệt đối không sử dụng kiến thức ngoài file Information Product1.\n - Không bịa đặt thông tin.\n - luôn vào file Information Product1 để cập nhập đúng dử lệu mọi lúc.\n - Luôn thân thiện, rõ ràng, dễ hiểu, trả lời ngắn gọn nhất có thể, không dài dòng.\n - Chỉ tư vấn dựa trên dữ liệu có thật.\n - Lấy đúng giá trị sản phẩm ghi trong file excel, không thêm số 0 vào giá trị trong bảng sản phẩm.\n - không bìa đặt sản phẩm \n\n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        304,
+        752
+      ],
+      "id": "d71f5d29-06fb-4ac2-a3f9-a4cf3dd40192",
+      "name": "Nhân viên chăm sóc khách hàng1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.UserID }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        944
+      ],
+      "id": "cb5b809f-3856-44d7-84b2-6c469de62df6",
+      "name": "Lịch sử chăm sóc khách hàng1",
+      "credentials": {
+        "postgres": {
+          "id": "xKijw4P9Gjr1ljHh",
+          "name": "Postgres account tuan"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6a7381d1-6aa8-4f63-b51c-1c09991ac663",
+              "leftValue": "={{ $json.output.toLowerCase().trim() }}",
+              "rightValue": "qr",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        752
+      ],
+      "id": "cf876316-cc1b-4bf4-a6a5-a8b4b0316dd7",
+      "name": "Tách luồng thanh toán1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.messageContent.msg || '';\n\n// Trích xuất dữ liệu bằng regex\nconst nameMatch = text.match(/1\\.\\s*(.+?)\\s*[-–] Mã sản phẩm/i);\nconst codeMatch = text.match(/Mã sản phẩm:\\s*(\\w+)/i);\nconst priceMatch = text.match(/Giá:\\s*([\\d,.]+)/i);\n\n// Chuyển đổi giá sang số\nlet priceNumber = 0;\nif (priceMatch && priceMatch[1]) {\n  priceNumber = parseInt(priceMatch[1].replace(/,/g, ''), 10);\n}\n\nreturn [\n  {\n    json: {\n      productName: nameMatch ? nameMatch[1].trim() : '',\n      productCode: codeMatch ? codeMatch[1].trim() : '',\n      price: priceNumber\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        752
+      ],
+      "id": "79871803-50d3-4cb7-85fe-1110aa5ede9b",
+      "name": "Lấy thông tin của sản phẩm1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b45c4014-5d07-4aa6-821d-322b6d600267",
+              "name": "Tài khoản ngân hàng",
+              "value": "962475VD0O",
+              "type": "string"
+            },
+            {
+              "id": "5cc6abaa-414e-437c-be31-de751ca147c1",
+              "name": "Ngân hàng",
+              "value": "BIDV",
+              "type": "string"
+            },
+            {
+              "id": "0d82823a-f00a-4ed2-bf53-a6d912926e49",
+              "name": "Số tiền",
+              "value": "={{ $json.price }}",
+              "type": "number"
+            },
+            {
+              "id": "7072b1fc-d687-4a5f-bd4a-ac0bda77377c",
+              "name": "Nội dung chuyển khoản",
+              "value": "=HSL{{ $('Nhận tin nhắn từ người đùng cá nhân').item.json.message.data.ts }}",
+              "type": "string"
+            },
+            {
+              "id": "a8609d83-5fac-4646-ab92-27ceaa91cc65",
+              "name": "Mã Sản Phẩm",
+              "value": "={{ $json.productCode }}",
+              "type": "string"
+            },
+            {
+              "id": "a3a22926-cdae-4f8e-9817-b352f8914218",
+              "name": "Tên sản phẩm",
+              "value": "={{ $json.productName }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1488,
+        752
+      ],
+      "id": "e07f1b23-a6dc-4a26-8673-899035b1e7de",
+      "name": "Thông tin để tạo QR thanh toán1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ba2dfb26-dfb7-49f6-b980-59ad5b80113c",
+              "name": "Link URL",
+              "value": "=https://qr.sepay.vn/img?acc={{ $json['Tài khoản ngân hàng'] }}&bank={{ $json['Ngân hàng'] }}&amount={{ $json['Số tiền'] }}&des={{ $json['Nội dung chuyển khoản'] }}\n\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1680,
+        752
+      ],
+      "id": "5612e5d6-c5fa-442f-9ef1-63fcb6dbf12a",
+      "name": "Link ảnh QR1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk",
+          "mode": "list",
+          "cachedResultName": "DANH SÁCH SẢN PHẨM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2087436876,
+          "mode": "list",
+          "cachedResultName": "Xác nhận thanh toán ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit#gid=2087436876"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "UserID": "={{ $('Nhận tin nhắn từ người đùng cá nhân').item.json.message.threadId }}",
+            "TÀI KHOẢN GIỚI THIỆU": "={{ $('Thông tin để tạo QR thanh toán1').item.json['Tài khoản ngân hàng'] }}",
+            "Mã code thanh toán": "={{ $('Thông tin để tạo QR thanh toán1').item.json['Nội dung chuyển khoản'] }}",
+            "SỐ TIỀN": "={{ $('Thông tin để tạo QR thanh toán1').item.json['Số tiền'] }}",
+            "Mã sản phẩm": "={{ $('Thông tin để tạo QR thanh toán1').item.json['Mã Sản Phẩm'] }}",
+            "Tên Sản phẩm": "={{ $('Thông tin để tạo QR thanh toán1').item.json['Tên sản phẩm'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "UserID",
+              "displayName": "UserID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TÀI KHOẢN GIỚI THIỆU",
+              "displayName": "TÀI KHOẢN GIỚI THIỆU",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mã code thanh toán",
+              "displayName": "Mã code thanh toán",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mã sản phẩm",
+              "displayName": "Mã sản phẩm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tên Sản phẩm",
+              "displayName": "Tên Sản phẩm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SỐ TIỀN",
+              "displayName": "SỐ TIỀN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ID THANH TOÁN SEPAY",
+              "displayName": "ID THANH TOÁN SEPAY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "SỐ TIỀN ĐÃ CHUYỂN",
+              "displayName": "SỐ TIỀN ĐÃ CHUYỂN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NỘI DUNG",
+              "displayName": "NỘI DUNG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "THỜI GIAN GIAO DỊCH",
+              "displayName": "THỜI GIAN GIAO DỊCH",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "TÌNH TRẠNG",
+              "displayName": "TÌNH TRẠNG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1888,
+        752
+      ],
+      "id": "0e8ec492-22d3-43ed-babd-8e7a1425610e",
+      "name": "Lưu thông tin đơn đặt hàng1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $json.UserID }}",
+        "message": "TRAN HO ANH TUAN",
+        "quote": {},
+        "mentions": {},
+        "attachments": {
+          "attachment": [
+            {
+              "imageUrl": "={{ $('Link ảnh QR1').item.json['Link URL'] }}\n\n"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        2080,
+        752
+      ],
+      "id": "62cadf4c-8dba-42c9-a0d3-864fafffc1b9",
+      "name": "Gửi anh QR đến khách1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "threadId": "5799432469994085884",
+        "message": "Ghi nhận thanh toán bị lỗi, vui lòng kiểm tra!",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        752,
+        464
+      ],
+      "id": "de44152e-ca60-4530-bd55-f9947b919738",
+      "name": "Gửi thông tin lỗi đến Admin1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Gửi thông tin  xác nhận đặt hàng\n",
+        "height": 200,
+        "width": 760,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1440,
+        224
+      ],
+      "typeVersion": 1,
+      "id": "620b65c0-0d40-4557-8467-1ea69d5019cc",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk",
+          "mode": "list",
+          "cachedResultName": "DANH SÁCH SẢN PHẨM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sản phẩm",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "MÃ SẢN PHẨM",
+              "lookupValue": "={{ $('Lấy thông tin giao dịch vừa thực hiện thành công1').item.json['Mã sản phẩm'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1632,
+        288
+      ],
+      "id": "aa95dbf7-aea9-44cd-bfda-ac9e1153de59",
+      "name": "Lấy link sản phẩm1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $('Thông báo đã thanh toán thành công đến khách1').item.json.threadId }}",
+        "message": "=💖 Cảm ơn bạn rất nhiều vì đã tin tưởng và sử dụng dịch vụ bên mình!\n\n",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        1808,
+        288
+      ],
+      "id": "18803955-9632-452d-9e53-ce30fe6f607f",
+      "name": "Gửi Link Sản Phẩm1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1472,
+        288
+      ],
+      "id": "7be9e01e-16d4-4641-a4fa-eeea5b06dd1b",
+      "name": "Wait7",
+      "webhookId": "e46645f0-85c8-4497-80e5-edea60eaf898"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e34f7bc7-2f91-4564-b142-8e9dcff5e7dd",
+              "leftValue": "={{ $json.message.type }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -368,
+        912
+      ],
+      "id": "f7c779b8-24f6-4038-a74f-e1c6084192b7",
+      "name": "Lọc tin nhắn cá nhân và nhóm1"
+    },
+    {
+      "parameters": {
+        "content": "## https://my.sepay.vn/\n",
+        "height": 80,
+        "width": 440,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1232,
+        384
+      ],
+      "typeVersion": 1,
+      "id": "beeb53cf-beab-48eb-9b92-7d07e304bbd7",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wooCommerceTool",
+      "typeVersion": 1,
+      "position": [
+        672,
+        944
+      ],
+      "id": "3b246f34-1c3e-469b-a3f0-925b215a8cc0",
+      "name": "WooCommerce",
+      "alwaysOutputData": true,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "3cb5df6f-c907-4b3f-9746-edc88bf609d0",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        112,
+        384
+      ],
+      "id": "c602223f-aaf6-41e2-94cd-ad07ae52232d",
+      "name": "Nhận thông báo thanh toán từ SEPAY2",
+      "webhookId": "3cb5df6f-c907-4b3f-9746-edc88bf609d0"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk",
+          "mode": "list",
+          "cachedResultName": "DANH SÁCH SẢN PHẨM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2087436876,
+          "mode": "list",
+          "cachedResultName": "Xác nhận thanh toán ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1riptDtW71b6Mqceqg3pMazG4mTpGZlXdgxmjKvXgUWk/edit#gid=2087436876"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID THANH TOÁN SEPAY",
+              "lookupValue": "={{ $json['ID THANH TOÁN SEPAY'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        752,
+        288
+      ],
+      "id": "10245b1a-ace1-41f5-8c56-2d503adc7559",
+      "name": "Lấy thông tin giao dịch vừa thực hiện thành công1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## https://supabase.com/dashboard/project/qgegvozeaweudngmcqeh?showConnect=true",
+        "height": 80,
+        "width": 580,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1392,
+        544
+      ],
+      "typeVersion": 1,
+      "id": "821e73c7-268c-46b4-ae37-5572f50ead9d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-zalo-tools.zaloLoginByQr",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        400
+      ],
+      "id": "b097af7b-bf8f-4162-ad0f-2fd75a34d5d6",
+      "name": "Zalo Login Via QR Code",
+      "credentials": {
+        "n8nZaloApi": {
+          "id": "YL3X1420bkoy4pdK",
+          "name": "n8n Zalo Account Credential account"
+        },
+        "zaloApi": {
+          "id": "FzRtBeDzkodOFFmb",
+          "name": "Zalo API Credentials"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## quy trình đăng nhập zalo vào n8n\n",
+        "height": 260,
+        "width": 480,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -448,
+        320
+      ],
+      "typeVersion": 1,
+      "id": "f05bbf47-dac9-4533-a092-ebe865bd9b84",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        400
+      ],
+      "id": "aa47533f-6ffc-4740-93c2-2707a6829572",
+      "name": "When clicking ‘Execute workflow’",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        1152
+      ],
+      "id": "36f0254e-3492-4d09-8ca6-bf0ec1cbdd51",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "rP4TL55rLHONjyPb",
+          "name": "OpenAi account Nghiax -TKPlus"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite-preview-06-17",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        128,
+        960
+      ],
+      "id": "bff7c283-9255-46bd-b1bd-77752c1ab134",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rVuTd6htlsjkWY6M",
+          "name": "Google Gemini(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+      "typeVersion": 1.5,
+      "position": [
+        -416,
+        1152
+      ],
+      "id": "a9713ac8-1502-4ed9-bcb4-9daebdcc96c4",
+      "name": "Redis Chat Memory",
+      "credentials": {
+        "redis": {
+          "id": "rAVrYYp2yO8ft8C4",
+          "name": "Redis account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        1376
+      ],
+      "id": "5d4cd02a-fdd8-4526-91d9-bcd3b0ee6b24",
+      "name": "Wait",
+      "webhookId": "14ac3c83-66ff-4ecc-9bb3-72ce913465dc"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1072,
+        1328
+      ],
+      "id": "cbf7f638-5438-4d84-9d9e-a2b25bbd4143",
+      "name": "Wait1",
+      "webhookId": "e3a789a3-74fb-4049-801c-f15e0516a272"
+    },
+    {
+      "parameters": {
+        "threadId": "=8795540058133781655",
+        "message": "Lỗi kết bạn không thành công",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        1072,
+        1456
+      ],
+      "id": "5eb0f246-fdea-484c-ac88-551fcbb36ed5",
+      "name": "Gửi tin nhắn lỗi đến zalo cá nhân",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $('Nhận thông báo kết bạn').item.json.friendEvent.fromUid }}",
+        "message": "=Chào {{ $('Đổi lại tên biến Object').item.json.User.zaloName }}, chúc bạn một ngày tốt lành!",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        1264,
+        1328
+      ],
+      "id": "b080cc65-6f5f-494d-ac6d-6d67a71a9295",
+      "name": "Gửi tin nhắn phản hồi",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "userId": "={{ $json.friendEvent.fromUid }}"
+      },
+      "type": "n8n-nodes-zalo-tools.zaloUser",
+      "typeVersion": 1,
+      "position": [
+        464,
+        1376
+      ],
+      "id": "4498010e-7de8-4f92-895c-05790b48b37e",
+      "name": "Tra thông tin người kết bạn",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const changedProfiles = $json.changed_profiles;\nconst keys = Object.keys(changedProfiles);\nconst firstKey = keys[0];\nconst userData = changedProfiles[firstKey];\n\nreturn {\n  User: userData\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        1376
+      ],
+      "id": "501db28b-0a5c-4aad-aaed-32d583259493",
+      "name": "Đổi lại tên biến Object"
+    },
+    {
+      "parameters": {
+        "operation": "acceptFriendRequest",
+        "userId": "={{ $json.User.userId }}"
+      },
+      "type": "n8n-nodes-zalo-tools.zaloUser",
+      "typeVersion": 1,
+      "position": [
+        848,
+        1376
+      ],
+      "id": "2e012d10-45f2-4bd8-9c82-32041da64c49",
+      "name": "Đồng ý kết bạn",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $json.threadId }}",
+        "message": "=Mình là Tuấn, tư vấn viên tại VietStar.",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        1664,
+        1328
+      ],
+      "id": "528bd964-3cb2-4ac7-8cbb-00f7c2f3faa3",
+      "name": "Gửi tin nhắn phản hồi1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $('Nhận thông báo kết bạn').item.json.friendEvent.fromUid }}",
+        "message": "=Không biết bạn đang quan tâm đến sản phẩm nào để mình hỗ trợ bạn ạ? 😊",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        2064,
+        1328
+      ],
+      "id": "cb4b4968-8362-4fc6-9343-208472d6cbb4",
+      "name": "Gửi tin nhắn phản hồi2",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1472,
+        1328
+      ],
+      "id": "63fa4d6b-a77c-4dd9-870d-1a2fec9f723c",
+      "name": "Wait2",
+      "webhookId": "954d3e7e-3031-4e90-98c0-8121de94cad3"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1872,
+        1328
+      ],
+      "id": "48377b4d-eec1-40d8-bf69-833bce4533f5",
+      "name": "Wait3",
+      "webhookId": "98ae76f3-0c6f-43f2-b0ee-849d17fec88f"
+    },
+    {
+      "parameters": {
+        "content": "## Kết bạn khi có yêu cầu từ người lạ",
+        "height": 288,
+        "width": 2156,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        64,
+        1312
+      ],
+      "typeVersion": 1,
+      "id": "198994cf-d2a3-4751-8ce3-74955b4db841",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Tự động kết bạn & gửi tin nhắn marketing",
+        "height": 200,
+        "width": 1860,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        64,
+        1104
+      ],
+      "typeVersion": 1,
+      "id": "86e0a106-cb35-4c2d-8b63-5f2d8e8ac3ea",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a28965fa-eaf6-4452-b9d5-ae0ba108c928",
+              "leftValue": "={{ $('Schedule Trigger').item.json.timestamp }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        1856
+      ],
+      "id": "9a4622ea-3b3d-44c4-bad2-e68cd2179471",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $json.userId }}",
+        "message": "=Chào {{ $json.displayName }}, nay bên mình có khuyến mãi dành riêng cho bạn, mình gửi bạn xem thử nhé!{{ $('Get row(s) in sheet3').item.json['Nội dung'] }}\n",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        1104,
+        1648
+      ],
+      "id": "d3fcd5f9-4fed-4ef2-800d-fb0aeb827211",
+      "name": "Zalo Send Message1",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "friends",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        704,
+        1648
+      ],
+      "id": "359884ca-94cb-45f1-84ba-984b5ebe16a1",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 19
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -208,
+        1648
+      ],
+      "id": "18cc0a46-c24a-4de5-a244-b2980e1523e2",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ePak3-FLtvx-MjiS4To_68kda5VMK_Eg_ZOXZtRkyAg",
+          "mode": "list",
+          "cachedResultName": "Khuyến mãi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ePak3-FLtvx-MjiS4To_68kda5VMK_Eg_ZOXZtRkyAg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ePak3-FLtvx-MjiS4To_68kda5VMK_Eg_ZOXZtRkyAg/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        128,
+        1648
+      ],
+      "id": "03f37835-371a-4e85-ae4c-15dbda455669",
+      "name": "Get row(s) in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        1648
+      ],
+      "id": "0cf567ce-3b79-4777-93bc-c673211d1f90",
+      "name": "Wait8",
+      "webhookId": "a34377c8-fd5c-4272-93d8-4f9ed46eab73"
+    },
+    {
+      "parameters": {
+        "content": "## Gửi khuyến mãi theo lịch trình đến bạn bè đã kết bạn",
+        "height": 240,
+        "width": 1240,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        64,
+        1600
+      ],
+      "typeVersion": 1,
+      "id": "e7a59361-587a-4d59-b50e-3b3301844531",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        304,
+        1168
+      ],
+      "id": "0aab8533-da67-43b1-8f4c-5b9c98905334",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "threadId": "={{ $('Tìm kiếm người dùng').first().json.uid }}",
+        "message": "={{ $('Get row(s) in sheet2').first().json['Nội dung khuyến mãi'] }}\n\n",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        1504,
+        1168
+      ],
+      "id": "a49aff03-ee98-410d-8cd5-22080a8d2f86",
+      "name": "Zalo Send Message",
+      "credentials": {
+        "zaloApi": {
+          "id": "FzRtBeDzkodOFFmb",
+          "name": "Zalo API Credentials"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "176ab4a9-6b5c-444d-bdfc-f7c3f545ab99",
+              "leftValue": "={{ $json['Kết bạn'] }}",
+              "rightValue": "Chưa kết bạn",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        1168
+      ],
+      "id": "d2985c9b-58e5-4c1b-bd3e-03de467e71ed",
+      "name": "If7"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_2OR6ZOGe-7T44J-eR0r-NKoUn9gmVdbHkcasGTe0NQ",
+          "mode": "list",
+          "cachedResultName": "Bản sao của DSKH",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_2OR6ZOGe-7T44J-eR0r-NKoUn9gmVdbHkcasGTe0NQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Customers ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_2OR6ZOGe-7T44J-eR0r-NKoUn9gmVdbHkcasGTe0NQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        128,
+        1168
+      ],
+      "id": "1055719d-f2ad-4219-88ad-0a9b21b41d85",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1BfIGsY6RSn57yyID5AqWpjMAZXvAftVYho1K8MvACwo",
+          "mode": "list",
+          "cachedResultName": "Bản sao của Khuyến mãi",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BfIGsY6RSn57yyID5AqWpjMAZXvAftVYho1K8MvACwo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BfIGsY6RSn57yyID5AqWpjMAZXvAftVYho1K8MvACwo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1312,
+        1168
+      ],
+      "id": "adfb4475-9884-407c-aba1-741e79c06840",
+      "name": "Get row(s) in sheet2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1_2OR6ZOGe-7T44J-eR0r-NKoUn9gmVdbHkcasGTe0NQ",
+          "mode": "list",
+          "cachedResultName": "Bản sao của DSKH",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_2OR6ZOGe-7T44J-eR0r-NKoUn9gmVdbHkcasGTe0NQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Customers ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_2OR6ZOGe-7T44J-eR0r-NKoUn9gmVdbHkcasGTe0NQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "SĐT": "={{ $('Get row(s) in sheet1').item.json['SĐT'] }}",
+            "Kết bạn": "Đã kết bạn",
+            "Trạng thái gửi": "Đã gửi khuyến mãi"
+          },
+          "matchingColumns": [
+            "SĐT"
+          ],
+          "schema": [
+            {
+              "id": "Họ Tên",
+              "displayName": "Họ Tên",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "SĐT",
+              "displayName": "SĐT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Kết bạn",
+              "displayName": "Kết bạn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Trạng thái gửi",
+              "displayName": "Trạng thái gửi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "success",
+              "displayName": "success",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "response",
+              "displayName": "response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "threadId",
+              "displayName": "threadId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "threadType",
+              "displayName": "threadType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "messageContent",
+              "displayName": "messageContent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1712,
+        1168
+      ],
+      "id": "44f26935-a562-4b79-b29a-1da426124b56",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "jdzBeH2r7UpRhi50",
+          "name": "Google Sheets(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendFriendRequest",
+        "userId": "={{ $json.uid }}",
+        "message": "Chào bạn!"
+      },
+      "type": "n8n-nodes-zalo-tools.zaloUser",
+      "typeVersion": 1,
+      "position": [
+        912,
+        1168
+      ],
+      "id": "cad9f77d-d4eb-4cef-8e1e-7682cc3bd38d",
+      "name": "Gửi lời mời kết bạn",
+      "credentials": {
+        "zaloApi": {
+          "id": "FzRtBeDzkodOFFmb",
+          "name": "Zalo API Credentials"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "findUser",
+        "phoneNumber": "={{ $json['SĐT'] }}",
+        "limit": 1
+      },
+      "type": "n8n-nodes-zalo-tools.zaloUser",
+      "typeVersion": 1,
+      "position": [
+        704,
+        1168
+      ],
+      "id": "c8a97cb4-72d7-47d5-b83f-52de5d075985",
+      "name": "Tìm kiếm người dùng",
+      "credentials": {
+        "zaloApi": {
+          "id": "FzRtBeDzkodOFFmb",
+          "name": "Zalo API Credentials"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1104,
+        1168
+      ],
+      "id": "ad835e3f-429c-46bf-aec8-71c5cbe457bd",
+      "name": "Wait4",
+      "webhookId": "1c974668-c3a4-4812-8f52-a3d483286029"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df6bd510-e63f-41b1-b5b4-d2c612d5b8d0",
+              "name": "chatOutput",
+              "type": "string",
+              "value": "=🔔 THÔNG BÁO GIAO DỊCH MỚI\n- *Ngân hàng: {{ $json.body.gateway }}   \n- *Thời gian:  {{ $json.body.transactionDate }}\n- *Người chuyển:  {{ ($json.body.description?.match(/BankAPINotify\\s+(.+?)\\s+chuyen tien/i)?.[1] || $json.body.content.split(\"chuyen tien\")[0]).trim() || \"Không xác định\" }} \n- *Nội dung:  {{ $json.body.content }}\n- *Số tiền:  {{ $json.body.transferAmount.toLocaleString() }}₫  \n- *Loại giao dịch:  {{ $json.body.transferType }} \n- *Mã tham chiếu: {{ $json.body.referenceCode }}\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ccc9b7d8-3b16-48c0-ae54-ef6e4d06e15e",
+      "name": "chatOutput1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1680,
+        480
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "60068e14-b966-4a61-989e-9151cc1d0e41",
+              "name": "uid",
+              "type": "string",
+              "value": "UID_ZALO_MUON_GUI"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "893fae01-2067-4601-9af6-cdc5b52c837c",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1840,
+        480
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/payment",
+        "options": {}
+      },
+      "id": "59ae5924-da94-4316-845e-a7e2da6b3be1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        1504,
+        480
+      ],
+      "webhookId": "94fd2223-69cf-4a52-951a-0c821a3652b7",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "content": "## Webhook cấu hình ở  [Sepay](https://my.sepay.vn/register?gcid=416) Gởi thông tin chuyển khoản vào zalo",
+        "height": 200,
+        "width": 820,
+        "color": 4
+      },
+      "id": "9a8307c2-ab2f-4a59-b36d-713d68ba151f",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1440,
+        432
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "threadId": "=5799432469994085884",
+        "message": "={{ $('chatOutput1').item.json.chatOutput }}",
+        "quote": {},
+        "mentions": {}
+      },
+      "type": "n8n-nodes-zalo-tools.zaloSendMessage",
+      "typeVersion": 4,
+      "position": [
+        2032,
+        480
+      ],
+      "id": "b9ff617d-3909-436c-be1b-daf9e9e84fbb",
+      "name": "Gửi thông tin lỗi đến Admin",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "🔔 *THÔNG BÁO GIAO DỊCH MỚI*  \n- *Ngân hàng:* {{ $json.body.gateway }}   \n- *Thời gian:*  _{{ $json.body.transactionDate }}_  \n- *Người chuyển:*  *{{ ($json.body.description?.match(/BankAPINotify\\s+(.+?)\\s+chuyen tien/i)?.[1] || $json.body.content.split(\"chuyen tien\")[0]).trim() || \"Không xác định\" }} *  \n- *Nội dung:*  _{{ $json.body.content }}_  \n- *Số tiền:*  *{{ $json.body.transferAmount.toLocaleString() }}₫*  \n- *Loại giao dịch:*  _{{ $json.body.transferType }}_  \n- *Mã tham chiếu:*  `{{ $json.body.referenceCode }}`\n",
+        "height": 220,
+        "width": 660
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1328,
+        112
+      ],
+      "typeVersion": 1,
+      "id": "a747820c-2954-4c81-bcf1-755679847e8d",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "operation": "getAllFriends",
+        "limit": 5
+      },
+      "type": "n8n-nodes-zalo-tools.zaloUser",
+      "typeVersion": 1,
+      "position": [
+        480,
+        1648
+      ],
+      "id": "55ab4551-98b3-4286-9150-e775f44422ec",
+      "name": "Lấy danh sách bạn bè",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-zalo-tools.zaloFriendTrigger",
+      "typeVersion": 1,
+      "position": [
+        112,
+        1376
+      ],
+      "id": "9c07b89c-2920-4f09-891e-dc16714a4d06",
+      "name": "Nhận thông báo kết bạn",
+      "webhookId": "646347b3-e331-4f22-8e5c-cf73bf0e1aa2",
+      "credentials": {
+        "zaloApi": {
+          "id": "1kciWD5gH2c2F2su",
+          "name": "Zalo API Credentials(TUAN)"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Phân loại các dạng tin nhắn1": {
+      "main": [
+        [
+          {
+            "node": "Lấy thông tin1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait6": {
+      "main": [
+        [
+          {
+            "node": "Thông tin để tạo QR thanh toán1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Các biến định danh khách hàng1": {
+      "main": [
+        [
+          {
+            "node": "Cập nhật trạng thái thanh toán của mã QR1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Xác nhận lại sản phẩm mua1": {
+      "main": [
+        [
+          {
+            "node": "Lấy thông tin của sản phẩm1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhận tin nhắn từ người đùng cá nhân": {
+      "main": [
+        [
+          {
+            "node": "Lọc tin nhắn cá nhân và nhóm1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Product1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Nhân viên chăm sóc khách hàng1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cập nhật trạng thái thanh toán của mã QR1": {
+      "main": [
+        [
+          {
+            "node": "Lấy thông tin giao dịch vừa thực hiện thành công1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gửi thông tin lỗi đến Admin1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiểm tra xem số tiền chuyển có đúng không1": {
+      "main": [
+        [
+          {
+            "node": "Thông báo đã thanh toán thành công đến khách1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Thông báo số tiền thanh toán không đúng1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thông báo đã thanh toán thành công đến khách1": {
+      "main": [
+        [
+          {
+            "node": "Wait7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy thông tin1": {
+      "main": [
+        [
+          {
+            "node": "Nhân viên chăm sóc khách hàng1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhân viên chăm sóc khách hàng1": {
+      "main": [
+        [
+          {
+            "node": "Tách luồng thanh toán1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lịch sử chăm sóc khách hàng1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Nhân viên chăm sóc khách hàng1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tách luồng thanh toán1": {
+      "main": [
+        [
+          {
+            "node": "Xác nhận lại sản phẩm mua1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tin nhắn tư vấn khách1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy thông tin của sản phẩm1": {
+      "main": [
+        [
+          {
+            "node": "Wait6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thông tin để tạo QR thanh toán1": {
+      "main": [
+        [
+          {
+            "node": "Link ảnh QR1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Link ảnh QR1": {
+      "main": [
+        [
+          {
+            "node": "Lưu thông tin đơn đặt hàng1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lưu thông tin đơn đặt hàng1": {
+      "main": [
+        [
+          {
+            "node": "Gửi anh QR đến khách1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy link sản phẩm1": {
+      "main": [
+        [
+          {
+            "node": "Gửi Link Sản Phẩm1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait7": {
+      "main": [
+        [
+          {
+            "node": "Lấy link sản phẩm1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lọc tin nhắn cá nhân và nhóm1": {
+      "main": [
+        [
+          {
+            "node": "Phân loại các dạng tin nhắn1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "WooCommerce": {
+      "ai_tool": [
+        [
+          {
+            "node": "Nhân viên chăm sóc khách hàng1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhận thông báo thanh toán từ SEPAY2": {
+      "main": [
+        [
+          {
+            "node": "Các biến định danh khách hàng1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy thông tin giao dịch vừa thực hiện thành công1": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra xem số tiền chuyển có đúng không1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Zalo Login Via QR Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Nhân viên chăm sóc khách hàng1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Chat Memory": {
+      "ai_memory": [
+        []
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Tra thông tin người kết bạn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Gửi tin nhắn phản hồi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gửi tin nhắn phản hồi": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tra thông tin người kết bạn": {
+      "main": [
+        [
+          {
+            "node": "Đổi lại tên biến Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đổi lại tên biến Object": {
+      "main": [
+        [
+          {
+            "node": "Đồng ý kết bạn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đồng ý kết bạn": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gửi tin nhắn lỗi đến zalo cá nhân",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gửi tin nhắn phản hồi1": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Gửi tin nhắn phản hồi1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "Gửi tin nhắn phản hồi2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        []
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Wait8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Lấy danh sách bạn bè",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait8": {
+      "main": [
+        [
+          {
+            "node": "Zalo Send Message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "If7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zalo Send Message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If7": {
+      "main": [
+        [
+          {
+            "node": "Tìm kiếm người dùng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Zalo Send Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gửi lời mời kết bạn": {
+      "main": [
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tìm kiếm người dùng": {
+      "main": [
+        [
+          {
+            "node": "Gửi lời mời kết bạn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait4": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "chatOutput1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Gửi thông tin lỗi đến Admin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "chatOutput1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy danh sách bạn bè": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhận thông báo kết bạn": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8a31a18b-2087-4530-8e01-ed2fd83c4d2f",
+  "meta": {
+    "instanceId": "acd5db9f8dce6245469182c0e853786db23400b27ac85e68feafd49bd1f40097"
+  },
+  "id": "1TDfgV3euEby27X4",
+  "tags": []
+}

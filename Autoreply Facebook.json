@@ -1,0 +1,1889 @@
+{
+  "name": "Autoreply Facebook - Nghĩa",
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "path": "1ddefa66-c4e8-4193-afcd-540db5392d7a",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -288,
+        -1536
+      ],
+      "id": "d660a139-7cbd-4639-831c-3c86a7f9a880",
+      "name": "Webhook",
+      "webhookId": "1ddefa66-c4e8-4193-afcd-540db5392d7a"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query[\"hub.challenge\"] }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -64,
+        -1664
+      ],
+      "id": "6b69a4ad-d6ad-4742-9b65-478ca48e1e80",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -64,
+        -1424
+      ],
+      "id": "6b6754e9-ef68-45a5-b3da-1e10b1ffd312",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "body.entry",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        352,
+        -1424
+      ],
+      "id": "e5e0aee2-0f6f-4b56-a5b7-e41bdce708ce",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "changes",
+        "include": "selectedOtherFields",
+        "fieldsToInclude": "id,time",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        784,
+        -1424
+      ],
+      "id": "763b7520-972b-4cce-8aa6-6b8d813b48ea",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v18.0/{{ $('StructData').item.json.value.comment_id }}/likes\n",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $('FindPage').item.json[\"Access Token\"] }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1376,
+        -800
+      ],
+      "id": "0aaf502a-fd19-48b2-b433-4a7d0878b5b9",
+      "name": "Auto Like"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('StructData').item.json.value.message }}",
+        "options": {
+          "systemMessage": "={{ $('ConfigFeed').item.json[\"Prompt Reply\"] }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1232,
+        -256
+      ],
+      "id": "bf1310cc-6175-4d6b-8917-23c8eefe3c17",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        -64
+      ],
+      "id": "efb92861-3c47-4b01-817b-d61d69fd4a85",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rVuTd6htlsjkWY6M",
+          "name": "Google Gemini(tuan)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{ $('StructData').item.json.value.comment_id }}/comments",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{ $json.output }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('FindPage').item.json[\"Access Token\"] }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        -256
+      ],
+      "id": "b095a2f1-d3ea-47f8-b731-3c8541850d69",
+      "name": "Auto Reply"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{ $json.body.id }}/likes",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $('FindPage').item.json[\"Access Token\"] }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1824,
+        -256
+      ],
+      "id": "aefaeabd-5472-4bb6-b142-a423b72fae9a",
+      "name": "Auto Like Reply"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        352,
+        -2176
+      ],
+      "id": "4eb68488-dcf4-4427-9236-e2951120649d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "content": "## Split Out\n- Chia tách dữ liệu và đảm bảo dữ liệu là feed",
+        "height": 240,
+        "width": 620
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -1504
+      ],
+      "typeVersion": 1,
+      "id": "24306d09-0de8-460d-94e2-8b4cc7fa643b",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a6d925c1-fe70-401c-ad61-1f053c55cfb0",
+              "leftValue": "={{ $json[\"Sheet Page\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        -1424
+      ],
+      "id": "fc0e8604-f6b5-4ef9-88fb-9de77021a37f",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1b738c78-5fc9-4d89-a079-4fb757a6bdd5",
+              "leftValue": "={{ $json[\"Auto Like Children Comment\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        704,
+        -816
+      ],
+      "id": "e2e26882-75d6-4b15-865f-877f12211c4b",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0e29e117-02bb-4ed9-8f6e-77495c5b8a50",
+              "leftValue": "={{ $json[\"Auto Like\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        -816
+      ],
+      "id": "6af7370a-e32b-4f46-9353-3dc37ec775e9",
+      "name": "If5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eafd56b5-ee3e-463b-8a3e-845d29934bc2",
+              "leftValue": "={{ $json[\"Auto Reply Children Comment\"] && $json[\"Auto Reply Children Comment\"] !== \"\" }}\n",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        -272
+      ],
+      "id": "7dacc63c-4978-49a8-9b4a-31fece294c89",
+      "name": "If2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        -1392
+      ],
+      "id": "b4414eb7-6489-4d42-89ea-c9363eb802b4",
+      "name": "default"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        -2176
+      ],
+      "id": "f2d0dac8-8c9d-4306-8433-6b36339058cd",
+      "name": "Split Out2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $('Config').all()) {\n  item.json.start += 1;\n}\n\nreturn $('Config').all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1712,
+        -1952
+      ],
+      "id": "1f62ef92-eba1-48ac-a9fe-23e2bcd7bc6b",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9072751d-5a47-48cd-8e9a-2278c98f8af2",
+              "leftValue": "={{ $('Config').item.json.start }}",
+              "rightValue": "={{ $('Config').item.json.max }}",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1872,
+        -1952
+      ],
+      "id": "3697bd72-4681-4edd-8d1c-849e7d4af295",
+      "name": "If8"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $('FindListPostNext').all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2112,
+        -1952
+      ],
+      "id": "196240ff-88cd-426c-b7ce-608b9eefde36",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f803f0a7-9f3d-45d8-9a2f-fa0e65199ca2",
+              "leftValue": "={{ $json.paging.next }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2240,
+        -1952
+      ],
+      "id": "500a9c9e-2291-4abe-a328-93f510adda1b",
+      "name": "If9"
+    },
+    {
+      "parameters": {
+        "content": "## Kiểm tra cmt là người hay ai\n- Đảm bảo đây là người dùng comment",
+        "height": 240,
+        "width": 320
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        944,
+        -1504
+      ],
+      "typeVersion": 1,
+      "id": "7b181855-a495-4e17-add5-69a32a66838f",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "741feec1-b567-4330-adcd-cb5e065cb137",
+              "leftValue": "={{ $json.changes.value.from.id }}",
+              "rightValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "542b64d8-6ca6-4a91-89f4-684c72758f80",
+              "leftValue": "={{ $json.changes.value.item }}",
+              "rightValue": "=comment",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "e5f268dd-b98b-4144-ac8d-213ac37525f1",
+              "leftValue": "={{ $json.changes.value.verb }}",
+              "rightValue": "add",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        -1424
+      ],
+      "id": "acafdf60-da58-41a5-b0db-587b8ee0ee2c",
+      "name": "IfUserComment"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fe93152a-50bb-47d5-89a3-116a7882ec97",
+              "leftValue": "={{ $json.changes[0].field }}",
+              "rightValue": "feed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        -1424
+      ],
+      "id": "a5f7e330-04ce-4534-a49e-bfdb408d591c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "content": "## Map lại dữ liệu",
+        "height": 240,
+        "width": 280
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1280,
+        -1504
+      ],
+      "typeVersion": 1,
+      "id": "6d2f9608-1688-4dce-a128-aa8bbd86406f",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  item.json.changes.page_id = item.json.id;\n  item.json.changes.is_reply_comment = item.json.post_id != item.json.parent_id\n}\n\nreturn [$input.first().json.changes];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        -1424
+      ],
+      "id": "5457ab40-cfce-4239-ac0f-6e6e78f8cd6b",
+      "name": "StructData"
+    },
+    {
+      "parameters": {
+        "content": "## Lấy ra cấu hình chung và token",
+        "height": 240,
+        "width": 420
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1584,
+        -1504
+      ],
+      "typeVersion": 1,
+      "id": "52165399-b159-48f7-8fb0-c229339531aa",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Lấy cấu hình phụ cho từng feed nếu có",
+        "height": 460,
+        "width": 540
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2048,
+        -1696
+      ],
+      "typeVersion": 1,
+      "id": "dae993dc-0ec2-4b62-b3fc-7d804b526ede",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1Ute8-Sgl42AZhoQ4uPWC7bAXX0kPHn92loWooZT9Khw/edit?gid=1902888278#gid=1902888278",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1902888278,
+          "mode": "list",
+          "cachedResultName": "Page",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13Kp3Kr5D2hN5fFe6To__02bWobe_dZTVVdKsg1fvCZk/edit#gid=1902888278"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID trang",
+              "lookupValue": "={{ $json.page_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1632,
+        -1424
+      ],
+      "id": "cf07a8a4-60c6-4bff-b5cc-81260d6008ee",
+      "name": "FindPage",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5cfC3oteY9sYZMl8",
+          "name": "Google Sheets Nghiax"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json[\"Sheet Page\"] }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Content",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1v5oOtalPxx1rrvsHem-_xhNvdrkJz2xya7dbvflaJt0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID Post",
+              "lookupValue": "={{ $('StructData').item.json.value.post_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2160,
+        -1600
+      ],
+      "id": "98e5ce76-5aef-4081-9d78-362ab055cff4",
+      "name": "FindFeed",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5cfC3oteY9sYZMl8",
+          "name": "Google Sheets Nghiax"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Có auto like không",
+        "height": 200,
+        "width": 300
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        -880
+      ],
+      "typeVersion": 1,
+      "id": "157f986e-bb8e-46cf-a9c0-28c6013a6fca",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        -912
+      ],
+      "id": "ecd73888-8257-4069-b108-90dc24d8b563",
+      "name": "Auto Like ALL comment"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4baca4ca-8841-4a71-a923-88f73885d684",
+              "leftValue": "={{ $('StructData').item.json.is_reply_comment }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1056,
+        -688
+      ],
+      "id": "7b80682b-02fa-48f1-ac84-13831c17b45f",
+      "name": "Auto Like First Comment"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "68b602ee-0e7a-4b73-b033-4e5fc9331801",
+              "leftValue": "={{ $json[\"Auto Reply\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        -272
+      ],
+      "id": "5bf32407-5de2-41c1-8fba-38e41bb80b83",
+      "name": "IfAutoReply"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -384
+      ],
+      "id": "fd7abe82-b06b-4e6e-bb70-11a694c6c9bb",
+      "name": "Auto Reply All Comment"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d3be5347-ec9a-4ceb-832e-c092ca00b108",
+              "leftValue": "={{ $('StructData').item.json.is_reply_comment }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -112
+      ],
+      "id": "c0278ed2-8fbb-428d-9616-348cdf3eb4dc",
+      "name": "Auto Reply First Comment"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3b29f068-55d7-4656-b08b-be474da90013",
+              "leftValue": "={{ $json[\"Auto Comment\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        -1120
+      ],
+      "id": "20305455-8399-436a-8969-04e96571ccf2",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{ $('StructData').item.json.value.comment_id }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "is_hidden",
+              "value": "true"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('FindPage').item.json[\"Access Token\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        656,
+        -1120
+      ],
+      "id": "d3985344-70ce-44d7-83f6-78481c3e5f9d",
+      "name": "Auto Hidden Comment"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -400
+      ],
+      "id": "6a2cb926-6ccd-4d0e-a490-b17a08919260",
+      "name": "ConfigFeed"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2448,
+        -1392
+      ],
+      "id": "068c1e86-65c5-4adf-8621-132b31472b21",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "content": "## Auto Like comment hoạt động khi bình luận không bị vi phạm",
+        "height": 440,
+        "width": 1700,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -960
+      ],
+      "typeVersion": 1,
+      "id": "6016e496-941b-470d-8e72-20ae03332745",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "## Auto ẩn comment khi vi phạm chính sách facebook",
+        "height": 200,
+        "width": 1700
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -1184
+      ],
+      "typeVersion": 1,
+      "id": "2a96b785-d89b-470e-8340-529f7363d4ff",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "## Tự động trả lời comment khi đã like và không bị vi phạm \n- Dựa vào bộ nội dung của hệ thống cào dữ liệu bài viết ở fanpage, cho từng bài viết và cho từng comment\n",
+        "height": 600,
+        "width": 1700,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -496
+      ],
+      "typeVersion": 1,
+      "id": "4574d96f-8f9a-444f-b1ec-7d76be2babbf",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "content": "## Lấy danh sách các bài viết trên page và nội dung , để lấy dữ liệu chuẩn bị cho câu trả lời với khách hàng đảm bảo là đúng nội dung bài viết và không bị bão hòa bởi 1 câu trả lời lặp đi lặp lại",
+        "height": 540,
+        "width": 2280
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -2304
+      ],
+      "typeVersion": 1,
+      "id": "d0e71b91-9b65-45af-a397-cd8100eb04f4",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ff45c0b3-5e43-4d08-bbff-7a5a4bfd54a8",
+              "name": "max",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "2319165f-75d3-47c4-945b-f5031f1f4819",
+              "name": "start",
+              "value": 1,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1200,
+        -2176
+      ],
+      "id": "a3fbdfae-87cd-45ab-86a2-9ca9fe1fa541",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "url": "https://graph.facebook.com/v23.0/353701644485901/feed",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "10"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('If10').item.json[\"Access Token\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1408,
+        -2176
+      ],
+      "id": "eaf14abe-1b26-45df-91a9-d88fb3417860",
+      "name": "FindListPost"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.paging.next }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1520,
+        -1952
+      ],
+      "id": "a1761b36-b66f-4862-b0ca-e5d15f7e0bbd",
+      "name": "FindListPostNext"
+    },
+    {
+      "parameters": {
+        "content": "## Webhook",
+        "height": 460,
+        "width": 600,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -1696
+      ],
+      "typeVersion": 1,
+      "id": "50b554d9-3d42-4200-ac2e-fae2765282c7",
+      "name": "Sticky Note14"
+    },
+    {
+      "parameters": {
+        "content": "## Nhận hook và xử lý dữ liệu",
+        "height": 460,
+        "width": 1700,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        -1696
+      ],
+      "typeVersion": 1,
+      "id": "669f21a5-4fbf-4230-9fd9-062584d6a7dc",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        784,
+        -2176
+      ],
+      "id": "3c4fe29f-31f6-4b74-8168-96a38cb913b8",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "743cca3a-11d7-438c-b3fe-b247c5c4a060",
+              "leftValue": "={{ $json[\"Sheet Page\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        -2160
+      ],
+      "id": "761c8072-a9af-4c7c-bd93-061ca14e0485",
+      "name": "If10"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2448,
+        -1936
+      ],
+      "id": "d33ae5f3-3811-409a-bab1-91e04b499274",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1Ute8-Sgl42AZhoQ4uPWC7bAXX0kPHn92loWooZT9Khw/edit?gid=1902888278#gid=1902888278",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1902888278,
+          "mode": "list",
+          "cachedResultName": "Page",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ute8-Sgl42AZhoQ4uPWC7bAXX0kPHn92loWooZT9Khw/edit#gid=1902888278"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        544,
+        -2176
+      ],
+      "id": "c4840f30-1965-4ac3-a002-a38f0355e224",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5cfC3oteY9sYZMl8",
+          "name": "Google Sheets Nghiax"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('If10').item.json[\"Sheet Page\"] }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Content",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1v5oOtalPxx1rrvsHem-_xhNvdrkJz2xya7dbvflaJt0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID Post": "={{ $json.id }}",
+            "ND Post": "={{ $json.message }}"
+          },
+          "matchingColumns": [
+            "ID Post"
+          ],
+          "schema": [
+            {
+              "id": "ID Post",
+              "displayName": "ID Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ND Post",
+              "displayName": "ND Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Prompt Reply",
+              "displayName": "Prompt Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Sheet Order",
+              "displayName": "Sheet Order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Auto Order",
+              "displayName": "Auto Order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Auto Like",
+              "displayName": "Auto Like",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Auto Reply",
+              "displayName": "Auto Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Auto Hidden",
+              "displayName": "Auto Hidden",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Auto Reply Children Comment",
+              "displayName": "Auto Reply Children Comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Auto Like Children Comment",
+              "displayName": "Auto Like Children Comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Auto Comment",
+              "displayName": "Auto Comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Prompt Comment",
+              "displayName": "Prompt Comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2240,
+        -2176
+      ],
+      "id": "e94400e3-8203-4c82-9447-f95f1538eadb",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5cfC3oteY9sYZMl8",
+          "name": "Google Sheets Nghiax"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "IfUserComment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Auto Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Reply": {
+      "main": [
+        [
+          {
+            "node": "Auto Like Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "FindFeed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "default",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Auto Like ALL comment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Auto Like First Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Auto Reply All Comment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Auto Reply First Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "default": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out2": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "If8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If8": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "If9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If9": {
+      "main": [
+        [
+          {
+            "node": "FindListPostNext",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IfUserComment": {
+      "main": [
+        [
+          {
+            "node": "StructData",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "StructData": {
+      "main": [
+        [
+          {
+            "node": "FindPage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FindPage": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FindFeed": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Like ALL comment": {
+      "main": [
+        [
+          {
+            "node": "Auto Like",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Like First Comment": {
+      "main": [
+        [
+          {
+            "node": "Auto Like",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IfAutoReply": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Reply All Comment": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Reply First Comment": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Auto Hidden Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConfigFeed": {
+      "main": [
+        [
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "IfAutoReply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "ConfigFeed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "FindListPost",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FindListPost": {
+      "main": [
+        [
+          {
+            "node": "Split Out2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "FindListPostNext",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FindListPostNext": {
+      "main": [
+        [
+          {
+            "node": "Split Out2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If10": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "13616098-de38-4cc5-b3c9-dafb418a8533",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "acd5db9f8dce6245469182c0e853786db23400b27ac85e68feafd49bd1f40097"
+  },
+  "id": "M2qfDvxfpcUDSrWH",
+  "tags": []
+}
